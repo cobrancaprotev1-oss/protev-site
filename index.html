@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>PROTEV - Proteção Veicular</title>
+
+  <style>
+    :root {
+      --preto: #0b0b0b;
+      --cinza: #1a1a1a;
+      --laranja: #ff6a00;
+      --branco: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--preto);
+      color: var(--branco);
+    }
+
+    /* HEADER FIXO */
+    header {
+      background: var(--cinza);
+      padding: 15px 20px;
+      border-bottom: 3px solid var(--laranja);
+      position: relative;
+    }
+
+    header h1 {
+      margin: 0;
+      color: var(--laranja);
+      text-align: center;
+    }
+
+    /* MENU */
+    nav {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: var(--laranja);
+    }
+
+    /* LOGIN PEQUENO TOPO DIREITO */
+    .login-box {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: #111;
+  padding: 6px;
+  border-radius: 6px;
+  width: 120px;
+  border: 1px solid #333;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 4px;
+  margin: 2px 0;
+  font-size: 10px;
+  border: none;
+  border-radius: 3px;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 4px;
+  background: var(--laranja);
+  border: none;
+  font-size: 10px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+    /* GALERIA TOPO */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      padding: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .galeria img {
+      width: 100%;
+      border-radius: 10px;
+      border: 2px solid #333;
+    }
+
+    section {
+      padding: 40px 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: var(--laranja);
+    }
+
+    /* PLANOS */
+    .planos {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--cinza);
+      padding: 20px;
+      margin: auto;
+      max-width: 700px;
+      border-radius: 10px;
+      border: 1px solid #333;
+    }
+
+    /* LOCALIZAÇÃO */
+    .localizacao {
+      background: var(--cinza);
+      text-align: center;
+      padding: 20px;
+      margin: auto;
+      max-width: 800px;
+      border-radius: 10px;
+      border: 1px solid #333;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: var(--cinza);
+      font-size: 12px;
+      margin-top: 30px;
+    }
+
+    .msg {
+      font-size: 11px;
+      color: lightgreen;
+      text-align: center;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>PROTEV</h1>
+
+  <nav>
+    <a href="#planos">PLANOS</a>
+    <a href="#localizacao">LOCALIZAÇÃO</a>
+  </nav>
+
+  <!-- LOGIN -->
+  <div class="login-box">
+    <input type="text" id="user" placeholder="Usuário">
+    <input type="password" id="pass" placeholder="Senha">
+    <button onclick="login()">Entrar</button>
+    <div class="msg" id="msg"></div>
+  </div>
+</header>
+
+<!-- GALERIA NO TOPO -->
+<div class="galeria">
+  <img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a" alt="Kwid">
+  <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a" alt="Civic">
+  <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2" alt="Palio">
+</div>
+
+<!-- PLANOS -->
+<section id="planos">
+  <h2>Planos PROTEV</h2>
+
+  <div class="planos-container">
+
+    <!-- STANDART -->
+    <div class="card plano">
+      <h3 style="color:#ff6a00;">PLANO STANDART</h3>
+
+      <p><strong>Coberturas:</strong></p>
+      <ul>
+        <li>Roubo</li>
+        <li>Furto</li>
+        <li>Colisão</li>
+        <li>Sem cota de terceiros</li>
+        <li>Incêndio (colisão)</li>
+        <li>Alagamento</li>
+        <li>Fenômenos da natureza</li>
+        <li>Terceiros até R$35k / R$50k</li>
+        <li>Perca total</li>
+        <li>Sem perfil de condutor</li>
+      </ul>
+
+      <p><strong>Assistência:</strong></p>
+      <ul>
+        <li>Vidros e peças (40%)</li>
+        <li>Auxílio combustível</li>
+        <li>Uber/Táxi até 4 pessoas</li>
+        <li>Retorno a domicílio</li>
+        <li>Chaveiro e socorro elétrico</li>
+      </ul>
+
+      <p><strong>Reboque:</strong></p>
+      <ul>
+        <li>400 km pane</li>
+        <li>Ilimitado colisão</li>
+      </ul>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="card plano destaque">
+      <h3 style="color:#ff6a00;">PLANO PREMIUM</h3>
+
+      <p><strong>Coberturas:</strong></p>
+      <ul>
+        <li>Roubo</li>
+        <li>Furto</li>
+        <li>Colisão</li>
+        <li>Sem cota de terceiros</li>
+        <li>Incêndio</li>
+        <li>Alagamento</li>
+        <li>Fenômenos da natureza</li>
+        <li>Terceiros até R$35k / R$50k</li>
+        <li>Perca total</li>
+        <li>Sem perfil de condutor</li>
+        <li>Clube de benefícios</li>
+      </ul>
+
+      <p><strong>Assistência:</strong></p>
+      <ul>
+        <li>Vidros e peças (40%)</li>
+        <li>Auxílio combustível</li>
+        <li>Uber/Táxi até 4 pessoas</li>
+        <li>Retorno a domicílio</li>
+        <li>Chaveiro e socorro elétrico</li>
+      </ul>
+
+      <p><strong>Reboque:</strong></p>
+      <ul>
+        <li>600 km pane</li>
+        <li>Ilimitado colisão</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+  </div>
+</section>
+<!-- LOCALIZAÇÃO NO FINAL -->
+<section id="localizacao">
+  <h2>Localização</h2>
+
+  <div class="localizacao">
+    📍 Av. Coronel Benjamim Guimarães, 320 - Industrial<br>
+    Contagem - MG, 32235-000<br><br>
+
+    Atendimento presencial e suporte aos associados.
+  </div>
+</section>
+
+<footer>
+  © 2026 PROTEV - Proteção Veicular
+</footer>
+
+<script>
+  function login() {
+    const u = document.getElementById("user").value;
+    const p = document.getElementById("pass").value;
+
+    if (u === "admin" && p === "1234") {
+      document.getElementById("msg").innerText = "Login OK ✔";
+    } else {
+      document.getElementById("msg").innerText = "Acesso negado ✖";
+    }
+  }
+</script>
+
+</body>
+</html>
+<!-- CONTATOS -->
+<section id="contatos">
+  <h2>Contatos</h2>
+
+  <div class="card">
+
+    <h3 style="color:#ff6a00;">Boletos</h3>
+    <p><strong>Isaac:</strong> 31 7124-6389</p>
+    <p><strong>Jardel:</strong> 31 9262-7765</p>
+
+    <hr style="border:1px solid #333;">
+
+    <h3 style="color:#ff6a00;">Cancelamento</h3>
+    <p><strong>Ana:</strong> 31 8634-4707</p>
+    <p><strong>Sthefany:</strong> 31 7116-6794</p>
+    <p><strong>Ghreizianne:</strong> 31 9788-4989</p>
+
+  </div>
+</section>
+<!-- CONTATOS -->
+<section id="contatos">
+  <h2>Contatos</h2>
+
+  <div class="contatos-container">
+
+    <!-- BOLETOS -->
+    <div class="contato-card">
+      <h3>Boletos</h3>
+
+      <p><strong>Isaac:</strong> 31 7124-6389</p>
+      <p><strong>Jardel:</strong> 31 9262-7765</p>
+    </div>
+
+    <!-- CANCELAMENTO -->
+    <div class="contato-card">
+      <h3>Cancelamento</h3>
+
+      <p><strong>Ana:</strong> 31 8634-4707</p>
+      <p><strong>Sthefany:</strong> 31 7116-6794</p>
+      <p><strong>Ghreizianne:</strong> 31 9788-4989</p>
+    </div>
+
+  </div>
+</section>
